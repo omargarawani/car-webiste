@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compare Cars - EliteMotion</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    .topbar {
+      background: #000;
+      color: #FFD700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 60px;
+      position: relative;
+    }
+    .menu-btn {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #FFD700;
+      font-size: 2em;
+      cursor: pointer;
+    }
+    .site-title {
+      font-size: 1.7em;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .sidebar {
+            overflow: auto;
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 220px;
+            height: 90%;
+            background: #181818;
+            color: #fff;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+            padding-top: 50px;
+            padding-bottom: 50px;
+            transition: left 0.3s;
+            z-index: 1000;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 16px 24px;
+            font-size: 1.1em;
+            border-bottom: 1px solid #222;
+            transition: background 0.2s, color 0.2s;
+        }
+        .sidebar a:hover {
+            background: #222;
+            color: #FFD700;
+        }
+        .sidebar .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            font-size: 1.5em;
+            color: #FFD700;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        body::-webkit-scrollbar{
+            width: 5px;
+            height: 2px;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb{
+            background-color: #FFD700;
+            
+        }
+        ::-webkit-scrollbar-thumb:hover{
+            background-color: #d4af37;
+            border-radius: 25px;
+        }
+        .sidebar::-webkit-scrollbar{
+            width: 4px;
+            min-height: 20px;
+            border-radius: 25px;
+            padding-bottom: 20px;
+            margin: 0;
+               
+        }
+        .sidebar::-webkit-scrollbar-thumb{
+            background-color: #FFD700;
+            height: 20px;
+              min-height: 20px;
+            border-radius: 25px;
+            padding: 20px;
+            margin: 20px;
+            height: 10px !important;  
+    min-height: 10px !important;
+        }
+        .sidebar::-webkit-scrollbar-thumb:hover{
+            background-color: #d4af37;
+         
+        }
+        ::-webkit-scrollbar-track {
+            width:  5px;
+    /* margin-bottom: 250px;
+    margin-top: 250px;
+    padding-top: 250px; */
+    
+}
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+        }
+        .overlay.show {
+            display: block;
+        }
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    .compare-section {
+      background: #181818;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(255,215,0,0.05);
+      padding: 24px;
+      margin-top: 40px;
+    }
+    .compare-selector {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .compare-selector select {
+      flex: 1;
+      padding: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #FFD700;
+      background: #222;
+      color: #FFD700;
+      font-size: 1rem;
+      min-width: 220px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      transition: border 0.2s;
+    }
+    .compare-selector select:focus {
+      border: 1.5px solid #FFD700;
+      outline: none;
+    }
+    #compare-btn {
+      padding: 0.8rem 1.5rem;
+      background: #FFD700;
+      color: #222;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: background 0.2s, box-shadow 0.2s;
+      min-width: 160px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    #compare-btn:hover {
+      background: #fff3cd;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+    }
+    .comparison-table {
+      margin-top: 2rem;
+      overflow-x: auto;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+    <span class="site-title">EliteMotion</span>
+  </div>
+  <div class="sidebar" id="sidebar">
+    <button class="close-btn" id="closeSidebar"><i class="fas fa-times"></i></button>
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="cars.html"><i class="fas fa-car"></i> Browse Cars</a>
+    <a href="compare.html"><i class="fas fa-exchange-alt"></i> Compare</a>
+    <a href="loan-calculator.html"><i class="fas fa-calculator"></i> Loan Calculator</a>
+    <a href="brochures.html" class="active"><i class="fas fa-file-pdf"></i> Brochures</a>
+    <a href="dealerships.html"><i class="fas fa-building"></i> Dealerships</a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="blog.html"><i class="fas fa-newspaper"></i> Auto News</a>
+    <a href="review-rating.html"><i class="fas fa-star"></i> Reviews & Ratings</a>
+    <a href="user-dashboard.html"><i class="fas fa-tachometer-alt"></i> User Dashboard</a>
+    <a href="dealer-dashboard.html"><i class="fas fa-store"></i> Dealer Dashboard</a>
+    <a href="admin-panel.html"><i class="fas fa-cogs"></i> Admin Panel</a>
+    <a href="test-drive.html"><i class="fas fa-car-side"></i> Test Drive</a>
+    <a href="car-insurance.html"><i class="fas fa-shield-alt"></i> Car Insurance</a>
+    <a href="car-maintenance.html"><i class="fas fa-tools"></i> Car Maintenance</a>
+    <a href="login.html"><i class="fas fa-user"></i> Login</a>
+  </div>
+  <div class="overlay" id="sidebarOverlay"></div>
+  <div class="container">
+    <section class="compare-section">
+      <h1 style="color:#FFD700;">Compare Vehicles</h1>
+      <div class="compare-selector">
+        <select id="car1">
+          <option value="">Select First Car</option>
+        </select>
+        <select id="car2">
+          <option value="">Select Second Car</option>
+        </select>
+        <button id="compare-btn">Compare Now</button>
+      </div>
+      <div id="comparison-results" class="comparison-table"></div>
+    </section>
+  </div>
+  <script src="scripts/cars.js"></script>
+  <script src="scripts/compare.js"></script>
+  <script>
+    // Sidebar open/close logic
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const closeSidebar = document.getElementById('closeSidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    menuBtn.onclick = function() {
+      sidebar.classList.add('open');
+      overlay.classList.add('show');
+    };
+    closeSidebar.onclick = function() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    };
+    overlay.onclick = function() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    };
+  </script>
+</body>
+</html>

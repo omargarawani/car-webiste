@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | EliteMotion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            background: #111;
+            color: #FFD700;
+            font-family: Arial, sans-serif;
+        }
+        .menu-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #181818;
+            border: none;
+            color: #FFD700;
+            font-size: 2em;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            z-index: 1101;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: background 0.2s;
+        }
+        .menu-btn:hover {
+            background: #222;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 220px;
+            height: 100%;
+            background: #181818;
+            color: #FFD700;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+            padding-top: 70px;
+            transition: left 0.3s;
+            z-index: 1100;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar a {
+            display: block;
+            color: #FFD700;
+            text-decoration: none;
+            padding: 16px 24px;
+            font-size: 1.1em;
+            border-bottom: 1px solid #222;
+            transition: background 0.2s, color 0.2s;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background: #222;
+            color: #fff;
+        }
+        .sidebar .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            font-size: 1.5em;
+            color: #FFD700;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+        }
+        .overlay.show {
+            display: block;
+        }
+        .dashboard-container {
+            margin-left: 0;
+            padding-top: 40px;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 16px;
+        }
+        .user-profile {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .user-profile img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #FFD700;
+            margin-bottom: 0.5rem;
+        }
+        .user-profile h3 {
+            margin: 0.5rem 0 0.2rem 0;
+            color: #FFD700;
+        }
+        .user-profile p {
+            margin: 0;
+            color: #fff;
+            font-size: 1em;
+        }
+        .main-content {
+            background: #181818;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(255,215,0,0.05);
+            padding: 24px;
+            margin-top: 40px;
+        }
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .dashboard-header h1 {
+            color: #FFD700;
+            font-size: 2rem;
+            margin: 0;
+        }
+        .header-actions button {
+            background: #FFD700;
+            color: #000;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-left: 10px;
+            transition: background 0.2s;
+        }
+        .header-actions button:hover {
+            background: #fff3cd;
+        }
+        .badge {
+            background: #FFD700;
+            color: #000;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.9em;
+            margin-left: 4px;
+        }
+        .dashboard-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .card {
+            background: #222;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(255,215,0,0.05);
+            padding: 20px;
+            flex: 1 1 300px;
+            min-width: 300px;
+            color: #fff;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .card-header h2 {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+        .card-header .view-all {
+            color: #FFD700;
+            text-decoration: underline;
+            font-size: 0.95em;
+        }
+        .card-header .view-all:hover {
+            color: #fff3cd;
+        }
+        .card-body {
+            min-height: 60px;
+        }
+        /* Add more dashboard-specific styles as needed */
+    </style>
+</head>
+<body>
+    <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" id="closeSidebar"><i class="fas fa-times"></i></button>
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="cars.html"><i class="fas fa-car"></i> Browse Cars</a>
+        <a href="brochures.html"><i class="fas fa-file-pdf"></i> Brochures</a>
+        <a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+        <a href="car-insurance.html"><i class="fas fa-shield-alt"></i> Car Insurance</a>
+        <a href="car-maintenance.html"><i class="fas fa-tools"></i> Car Maintenance</a>
+        <a href="blog.html" class="active"><i class="fas fa-newspaper"></i> Auto News</a>
+        <a href="review-rating.html" class="active"><i class="fas fa-star"></i> Reviews & Ratings</a>
+        <a href="upcoming-cars.html"><i class="fas fa-car-side"></i> Upcoming</a>
+    </div>
+    <div class="overlay" id="sidebarOverlay"></div>
+    <div class="dashboard-container">
+        <div class="user-profile">
+            <h3>John Doe</h3>
+            <p>Gold Member</p>
+        </div>
+        <div class="main-content">
+            <header class="dashboard-header">
+                <h1>My Dashboard</h1>
+                <div class="header-actions">
+                    <button id="notifications"><i class="fas fa-bell"></i> <span class="badge">3</span></button>
+                    <button id="logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </header>
+            <div class="dashboard-cards">
+                <!-- Saved Vehicles Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-heart"></i> Saved Vehicles</h2>
+                        <a href="#saved" class="view-all">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="vehicle-grid" id="saved-vehicles">
+                            <!-- JS will populate this -->
+                        </div>
+                    </div>
+                </div>
+                <!-- Upcoming Appointments -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-calendar-alt"></i> Upcoming Appointments</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="appointments-list" id="appointments">
+                            <!-- JS will populate this -->
+                        </div>
+                    </div>
+                </div>
+                <!-- Loan Status -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-file-invoice-dollar"></i> Loan Status</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="loan-status" id="loan-status">
+                            <!-- JS will populate this -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Sidebar toggle logic
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        menuBtn.onclick = function() {
+            sidebar.classList.add('open');
+            overlay.classList.add('show');
+        };
+        closeSidebar.onclick = function() {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        };
+        overlay.onclick = function() {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        };
+    </script>
+    <script src="scripts/user-dashboard.js"></script>
+</body>
+</html>

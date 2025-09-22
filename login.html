@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | EliteMotion</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body.auth-page {
+      margin: 0;
+      background: #111;
+      color: #FFD700;
+      font-family: Arial, sans-serif;
+    }
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #181818;
+      border: none;
+      color: #FFD700;
+      font-size: 2em;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      z-index: 1101;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: background 0.2s;
+    }
+    .menu-btn:hover {
+      background: #222;
+    }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 220px;
+      height: 100%;
+      background: #181818;
+      color: #FFD700;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+      padding-top: 70px;
+      transition: left 0.3s;
+      z-index: 1100;
+    }
+    .sidebar.open {
+      left: 0;
+    }
+    .sidebar a {
+      display: block;
+      color: #FFD700;
+      text-decoration: none;
+      padding: 16px 24px;
+      font-size: 1.1em;
+      border-bottom: 1px solid #222;
+      transition: background 0.2s, color 0.2s;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background: #222;
+      color: #fff;
+    }
+    .sidebar .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-size: 1.5em;
+      color: #FFD700;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 1099;
+    }
+    .overlay.show {
+      display: block;
+    }
+    .auth-container {
+      background: #181818;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(255,215,0,0.05);
+      padding: 32px 24px 24px 24px;
+      max-width: 400px;
+      margin: 100px auto 40px auto;
+      color: #FFD700;
+      text-align: center;
+    }
+    .auth-title {
+      color: #FFD700;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+    }
+    .input-group {
+      display: flex;
+      align-items: center;
+      background: #222;
+      border-radius: 4px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      color: #FFD700;
+    }
+    .input-group i {
+      margin-right: 10px;
+      font-size: 1.1em;
+      color: #FFD700;
+    }
+    .auth-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #FFD700;
+      font-size: 1em;
+      width: 100%;
+      padding: 8px 0;
+    }
+    .auth-btn {
+      background: #FFD700;
+      color: #181818;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s;
+      width: 100%;
+    }
+    .auth-btn:hover {
+      background: #fff3cd;
+      color: #000;
+    }
+    .auth-link {
+      color: #FFD700;
+      text-decoration: underline;
+    }
+    .auth-link:hover {
+      color: #fff3cd;
+    }
+    .auth-error {
+      color: #ff4d4d;
+      font-size: 0.95em;
+      margin-top: 4px;
+      width: 100%;
+      text-align: left;
+    }
+  </style>
+</head>
+<body class="auth-page">
+  <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+  <div class="sidebar" id="sidebar">
+    <button class="close-btn" id="closeSidebar"><i class="fas fa-times"></i></button>
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="cars.html"><i class="fas fa-car"></i> Browse Cars</a>
+    <a href="compare.html"><i class="fas fa-exchange-alt"></i> Compare</a>
+    <a href="loan-calculator.html"><i class="fas fa-calculator"></i> Loan Calculator</a>
+    <a href="brochures.html"><i class="fas fa-file-pdf"></i> Brochures</a>
+    <a href="dealerships.html"><i class="fas fa-building"></i> Dealerships</a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="blog.html"><i class="fas fa-newspaper"></i> Auto News</a>
+    <a href="review-rating.html"><i class="fas fa-star"></i> Reviews & Ratings</a>
+    <a href="user-dashboard.html"><i class="fas fa-tachometer-alt"></i> User Dashboard</a>
+    <a href="dealer-dashboard.html"><i class="fas fa-store"></i> Dealer Dashboard</a>
+    <a href="login.html" class="active"><i class="fas fa-user"></i> Login</a>
+  </div>
+  <div class="overlay" id="sidebarOverlay"></div>
+  <div class="auth-container">
+    <h2 class="auth-title">Login</h2>
+    <form id="login-form">
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" class="auth-input" placeholder="Email" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" class="auth-input" placeholder="Password" required>
+        <div class="auth-error" id="login-error"></div>
+      </div>
+      <button type="submit" class="auth-btn">Login</button>
+    </form>
+    <p>Don't have an account? <a href="register.html" class="auth-link">Register</a></p>
+  </div>
+  <script>
+    // Sidebar open/close logic
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const closeSidebar = document.getElementById('closeSidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    menuBtn.onclick = function() {
+      sidebar.classList.add('open');
+      overlay.classList.add('show');
+    };
+    closeSidebar.onclick = function() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    };
+    overlay.onclick = function() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    };
+  </script>
+  <script src="scripts/auth.js"></script>
+</body>
+</html>

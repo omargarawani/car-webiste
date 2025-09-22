@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ | EliteMotion</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      color: #FFD700;
+      font-family: Arial, sans-serif;
+    }
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #181818;
+      border: none;
+      color: #FFD700;
+      font-size: 2em;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      z-index: 1101;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: background 0.2s;
+    }
+    .menu-btn:hover {
+      background: #222;
+    }
+    .sidebar {
+            overflow: auto;
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 220px;
+            height: 90%;
+            background: #181818;
+            color: #fff;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+            padding-top: 50px;
+            padding-bottom: 50px;
+            transition: left 0.3s;
+            z-index: 1000;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 16px 24px;
+            font-size: 1.1em;
+            border-bottom: 1px solid #222;
+            transition: background 0.2s, color 0.2s;
+        }
+        .sidebar a:hover {
+            background: #222;
+            color: #FFD700;
+        }
+        .sidebar .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            font-size: 1.5em;
+            color: #FFD700;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        body::-webkit-scrollbar{
+            width: 5px;
+            height: 2px;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb{
+            background-color: #FFD700;
+            
+        }
+        ::-webkit-scrollbar-thumb:hover{
+            background-color: #d4af37;
+            border-radius: 25px;
+        }
+        .sidebar::-webkit-scrollbar{
+            width: 4px;
+            min-height: 20px;
+            border-radius: 25px;
+            padding-bottom: 20px;
+            margin: 0;
+               
+        }
+        .sidebar::-webkit-scrollbar-thumb{
+            background-color: #FFD700;
+            height: 20px;
+              min-height: 20px;
+            border-radius: 25px;
+            padding: 20px;
+            margin: 20px;
+            height: 10px !important;  
+    min-height: 10px !important;
+        }
+        .sidebar::-webkit-scrollbar-thumb:hover{
+            background-color: #d4af37;
+         
+        }
+        ::-webkit-scrollbar-track {
+            width:  5px;
+    /* margin-bottom: 250px;
+    margin-top: 250px;
+    padding-top: 250px; */
+    
+}
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+        }
+        .overlay.show {
+            display: block;
+        }
+    .container {
+      max-width: 1100px;
+      margin: 60px auto 40px auto;
+      padding: 0 16px;
+    }
+    .faq-section {
+      background: #181818;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(255,215,0,0.05);
+      padding: 24px;
+      margin-top: 40px;
+      color: #FFD700;
+    }
+    .faq-section h1 {
+      color: #FFD700;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.2rem;
+    }
+    .faq-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+    }
+    .faq-card {
+      background: #222;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(255,215,0,0.08);
+      padding: 18px 24px;
+      min-width: 260px;
+      max-width: 320px;
+      color: #FFD700;
+      margin-bottom: 16px;
+    }
+    .faq-question {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1em;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .faq-question i {
+      color: #FFD700;
+      font-size: 1.2em;
+    }
+    .faq-answer {
+      color: #FFD700;
+      font-size: 1em;
+    }
+  </style>
+</head>
+<body>
+  <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+  <div class="sidebar" id="sidebar">
+    <button class="close-btn" id="closeSidebar"><i class="fas fa-times"></i></button>
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="cars.html"><i class="fas fa-car"></i> Browse Cars</a>
+    <a href="compare.html"><i class="fas fa-exchange-alt"></i> Compare</a>
+    <a href="loan-calculator.html"><i class="fas fa-calculator"></i> Loan Calculator</a>
+    <a href="brochures.html" class="active"><i class="fas fa-file-pdf"></i> Brochures</a>
+    <a href="dealerships.html"><i class="fas fa-building"></i> Dealerships</a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="blog.html"><i class="fas fa-newspaper"></i> Auto News</a>
+    <a href="review-rating.html"><i class="fas fa-star"></i> Reviews & Ratings</a>
+    <a href="user-dashboard.html"><i class="fas fa-tachometer-alt"></i> User Dashboard</a>
+    <a href="dealer-dashboard.html"><i class="fas fa-store"></i> Dealer Dashboard</a>
+    <a href="admin-panel.html"><i class="fas fa-cogs"></i> Admin Panel</a>
+    <a href="test-drive.html"><i class="fas fa-car-side"></i> Test Drive</a>
+    <a href="car-insurance.html"><i class="fas fa-shield-alt"></i> Car Insurance</a>
+    <a href="car-maintenance.html"><i class="fas fa-tools"></i> Car Maintenance</a>
+    <a href="login.html"><i class="fas fa-user"></i> Login</a>
+  </div>
+  <div class="overlay" id="sidebarOverlay"></div>
+  <div class="container">
+    <section class="faq-section">
+      <h1>Frequently Asked Questions</h1>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <div class="faq-question">
+            <i class="fas fa-question-circle"></i>
+            <h3>How do I apply for a car loan?</h3>
+          </div>
+          <div class="faq-answer">
+            <p>You can use our Car Loan Calculator to estimate your payments and then contact our dealerships to start your application process. Our financial specialists will guide you through the requirements and documentation needed.</p>
+          </div>
+        </div>
+        <div class="faq-card">
+          <div class="faq-question">
+            <i class="fas fa-exchange-alt"></i>
+            <h3>Can I compare different car models?</h3>
+          </div>
+          <div class="faq-answer">
+            <p>Yes! Use our Compare page to select and compare specifications, prices, and features of different car models side-by-side. You can compare up to 4 vehicles at once.</p>
+          </div>
+        </div>
+        <div class="faq-card">
+          <div class="faq-question">
+            <i class="fas fa-file-pdf"></i>
+            <h3>Where can I find brochures for the latest cars?</h3>
+          </div>
+          <div class="faq-answer">
+            <p>Visit our Brochures page to download the latest brochures for all available and upcoming car models. You can filter by manufacturer, vehicle type, or release date.</p>
+          </div>
+        </div>
+        <div class="faq-card">
+          <div class="faq-question">
+            <i class="fas fa-car"></i>
+            <h3>How often do you update your inventory?</h3>
+          </div>
+          <div class="faq-answer">
+            <p>Our inventory is updated in real-time as dealerships add new vehicles. We recommend checking back frequently or setting up alerts for specific models you're interested in.</p>
+          </div>
+        </div>
+        <div class="faq-card">
+          <div class="faq-question">
+            <i class="fas fa-calendar-alt"></i>
+            <h3>When will the 2025 models be available?</h3>
+          </div>
+          <div class="faq-answer">
+            <p>Most 2025 models will begin arriving at dealerships between August and December 2024. Check our Upcoming Cars section for specific release dates by manufacturer.</p>
+          </div>
+        </div>
+        <div class="faq-card">
+          <div class="faq-question">
+            <i class="fas fa-shield-alt"></i>
+            <h3>What warranty options are available?</h3>
+          </div>
+          <div class="faq-answer">
+            <p>Warranty coverage varies by manufacturer. Most new vehicles come with a 3-year/36,000-mile basic warranty and 5-year/60,000-mile powertrain warranty. Extended warranties are available through our dealership partners.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    // Sidebar open/close logic
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const closeSidebar = document.getElementById('closeSidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    menuBtn.onclick = function() {
+      sidebar.classList.add('open');
+      overlay.classList.add('show');
+    };
+    closeSidebar.onclick = function() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    };
+    overlay.onclick = function() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EliteMotion</title>
+  <link rel="stylesheet" href="styles/theme-light.css">
+  <link rel="stylesheet" href="styles/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      
+      color: #fff;
+      background: #111;
+      overflow-x: hidden;
+      
+    }
+
+    /* Top Bar Styles */
+    .top-bar {
+      width: 100%;
+      background: #111;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      /* Ensure top bar is on top */
+    }
+
+    /* Menu Button */
+    .menu-btn {
+      background: none;
+      border: none;
+      font-size: 1.7rem;
+      color: #fff;
+      cursor: pointer;
+      margin-right: 1.5rem;
+      z-index: 1001;
+      /* Make sure the button is above other elements */
+      transition: color 0.3s ease;
+    }
+
+    .menu-btn:hover {
+      color: #ffd700;
+      /* Gold color on hover */
+    }
+
+    /* Logo Styles */
+    .top-bar .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #fff;
+      letter-spacing: 1px;
+      margin: 0 auto;
+      text-align: center;
+      flex: 1;
+      transition: color 0.3s ease;
+    }
+
+    .top-bar .logo:hover {
+      color: #ffd700;
+      /* Gold color on hover */
+    }
+
+    .top-bar .logo a span{
+      color: #ffd700;
+      /* Highlight part of the logo in gold */
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+            overflow: auto;
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 220px;
+            height: 90%;
+            background: #181818;
+            color: #fff;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+            padding-top: 50px;
+            padding-bottom: 50px;
+            transition: left 0.3s;
+            z-index: 1000;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 16px 24px;
+            font-size: 1.1em;
+            border-bottom: 1px solid #222;
+            transition: background 0.2s, color 0.2s;
+        }
+        .sidebar a:hover {
+            background: #222;
+            color: #FFD700;
+        }
+        .sidebar .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            font-size: 1.5em;
+            color: #FFD700;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        body::-webkit-scrollbar{
+            width: 5px;
+            height: 2px;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb{
+            background-color: #FFD700;
+            
+        }
+        ::-webkit-scrollbar-thumb:hover{
+            background-color: #d4af37;
+            border-radius: 25px;
+        }
+        .sidebar::-webkit-scrollbar{
+            width: 4px;
+            min-height: 20px;
+            border-radius: 25px;
+            padding-bottom: 20px;
+            margin: 0;
+               
+        }
+        .sidebar::-webkit-scrollbar-thumb{
+            background-color: #FFD700;
+            height: 20px;
+              min-height: 20px;
+            border-radius: 25px;
+            padding: 20px;
+            margin: 20px;
+            height: 10px !important;  
+    min-height: 10px !important;
+        }
+        .sidebar::-webkit-scrollbar-thumb:hover{
+            background-color: #d4af37;
+         
+        }
+        ::-webkit-scrollbar-track {
+            width:  5px;
+    /* margin-bottom: 250px;
+    margin-top: 250px;
+    padding-top: 250px; */
+    
+}
+    
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+     
+      overflow: hidden;
+    }
+
+    .hero video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      
+      z-index: -1;
+      
+    }
+
+    .graph {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 1;
+      color: white;
+      max-width: 800px;
+      
+    }
+
+    
+
+    .graph .no_am {
+      font-weight: bold;
+      color: white;
+
+      padding: 0.2rem;
+      background-color: transparent;
+
+    }
+
+      .spans{
+      font-size: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .spans span{
+      display: inline-block;
+      opacity: 0;
+      
+    }
+
+    .graph .sx {
+      border: #ffd700 2px solid;
+     
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: background 0.2s, transform 0.3s ease-in-out;
+    }
+
+    
+
+    @media (max-width: 600px) {
+      .top-bar .logo {
+        font-size: 1.3rem;
+      }
+
+      .sidebar {
+        width: 80vw;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .graph span,p {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <button class="menu-btn" onclick="document.querySelector('.sidebar').classList.add('open')">
+      <i class="fas fa-bars"></i>
+    </button>
+  
+    <div class="logo"><a href="#" style="text-decoration: none; color: white;">Elite<span>Motion</span></a></div>
+  </div>
+
+  <!-- Hero Section with Video -->
+  <section class="hero">
+    <video autoplay loop muted>
+      <source src="video//bugatti.mp4" type="video/mp4">
+    </video>
+
+    <!-- Hero Content -->
+    <div class="graph">
+      <h1>Luxury Cars, <span class="no_am">Redefined</span></h1>
+      <div class="spans">
+      <span>Where</span> <span>luxury</span> <span>meets</span> <span> performance</span></div>
+      <a class="sx" href="cars.html">Explore Collection</a>
+    </div>
+  </section>
+  <h1 class="headword">Explore our cars</h1>
+  <div class="image-gallery" >
+ 
+  
+    <div class="imgcontainers">
+      <!-- <span>timeles and speed</span> -->
+      <h4>Huracán</h4>
+      <img src="images/luxury/marek-pospisil-oUBjd22gF6w-unsplash.jpg" alt="">
+      <button>Learn more</button>
+    </div>
+    <div class="imgcontainers">
+      <h4>GT Coupé</h4>
+      <img src="images/luxury/d-panyukov-DwxlhTvC16Q-unsplash.jpg" alt="">
+      <button>Learn more</button>
+    </div>
+    <div class="imgcontainers">
+      <!-- <span>timeles and speed</span> -->
+      <h4>Ferrai</h4>
+      <img src="images/luxury/adrian-newell-S3fxLZWOnZI-unsplash.jpg" alt="">
+      <button>Learn more</button>
+    </div>
+    <div class="imgcontainers">
+      <h4>Mustang</h4>
+      <img src="images/luxury/slade-lapusnak-z-3lZfFdsj0-unsplash.jpg" alt="">
+      <button>Learn more</button>
+    </div>
+    <div class="imgcontainers">
+      <!-- <span>timeles and speed</span> -->
+      <h4> Benz </h4>
+      <img src="images/luxury/flavien-mSC5P8M14BM-unsplash.jpg" alt="">
+      <button>Learn more</button>
+    </div>
+    <div class="imgcontainers">
+      <h4>Corevtte</h4>
+      <img src="images/luxury/gian-gomez-SU6MbWxLozY-unsplash.jpg" alt="">
+      <button>Learn more</button>
+    </div>
+    </div>
+  <div class="describe">
+    <div class="des">
+      <p>Lorem ipsum dolor sit amet consectetur <br>adipisicing elit. Totam magnam nemo error, similique molestiae asperiores voluptatibus est hic rem harum?</p>
+    <p>Lorem ipsum dolor sit amet consectetur <br> adipisicing elit. Totam doloremque adipisci
+       aliquid dolorum minus numquam <br> ratione, dolore cumque ab <br>itaque odit veritatis perspiciatis culpa minima <br> exercitationem eum, sapiente repudiandae alias possimus? <br> Voluptatibus laborum dicta excepturi dignissimos dolorum, <br> atque nisi nam esse enim, doloribus maiores, minima <br>
+        voluptatum eligendi labore rem provident?</p>
+    </div>
+    <div class="line"></div>
+  </div>
+  
+ 
+  <div class="w " style="margin-top: 150px;">
+    <div class="words" style="margin-right:80px">Trust</div>
+    <div class="words" style="margin-left:80px">Value</div>
+    <div class="words" style="margin-right:80px">Luxury</div>
+    <div class="words" style="margin-left:80px">Speed</div>
+    <div class="words" style="margin-right:80px">Safety</div>
+    <div class="words" style="margin-left:100px">durability</div>
+  </div>
+  <div id="image-track" data-mouse-down-at="0" data-prev-percentage="0">
+    <img  class="image" src="images/luxury/pexels-adrian-dorobantu-989175-2127733.jpg" alt="" draggable="false">
+
+    <img class="image"  src="images/luxury/campbell-3ZUsNJhi_Ik-unsplash.jpg" alt="" draggable="false">
+    <img class="image" src="images/luxury/pexels-albinberlin-919073.jpg" alt="" draggable="false">
+    <img class="image" src="images/luxury/pexels-alex-amorales-321095-909907.jpg" alt="" draggable="false">
+    <img class="image" src="images/luxury/pexels-nordic-overdrive-202768-627678.jpg" alt="" draggable="false">
+    <img class="image" src="images/luxury/pexels-tdcat-70912.jpg" alt="" draggable="false">
+    <img class="image" src="images/luxury/stefan-rodriguez-2AovfzYV3rc-unsplash.jpg" alt="" draggable="false">
+    <img class="image" src="images/luxury/pexels-pixabay-210019.jpg" alt="" draggable="false">
+    <img class="image" src="images/luxury/pexels-mikebirdy-1335077.jpg" alt="" draggable="false">
+    <img class="image" src="images/luxury/john-lord-vicente-zbwWLXUZGsc-unsplash.jpg" alt="" draggable="false">
+    <img class="image" src="images/luxury/brandon-atchison-_DzW3MT-iIY-unsplash.jpg" alt="" draggable="false">
+    <img class="image" src="images/luxury/nate-dieckhaus-aXJz5TP0IU4-unsplash.jpg" alt="" draggable="false">
+    <img class="image" src="images/luxury/pexels-lukas-zvikas-407564-1075947.jpg" alt="" draggable="false">  
+  </div>
+  <!-- Sidebar Navigation -->
+  <div class="sidebar" id="sidebar">
+    <button class="close-btn" id="closeSidebar"><i class="fas fa-times"></i></button>
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="cars.html"><i class="fas fa-car"></i> Browse Cars</a>
+    <a href="compare.html"><i class="fas fa-exchange-alt"></i> Compare</a>
+    <a href="loan-calculator.html"><i class="fas fa-calculator"></i> Loan Calculator</a>
+    <a href="brochures.html" class="active"><i class="fas fa-file-pdf"></i> Brochures</a>
+    <a href="dealerships.html"><i class="fas fa-building"></i> Dealerships</a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="blog.html"><i class="fas fa-newspaper"></i> Auto News</a>
+    <a href="review-rating.html"><i class="fas fa-star"></i> Reviews & Ratings</a>
+    <a href="user-dashboard.html"><i class="fas fa-tachometer-alt"></i> User Dashboard</a>
+    <a href="dealer-dashboard.html"><i class="fas fa-store"></i> Dealer Dashboard</a>
+    <a href="admin-panel.html"><i class="fas fa-cogs"></i> Admin Panel</a>
+    <a href="test-drive.html"><i class="fas fa-car-side"></i> Test Drive</a>
+    <a href="car-insurance.html"><i class="fas fa-shield-alt"></i> Car Insurance</a>
+    <a href="car-maintenance.html"><i class="fas fa-tools"></i> Car Maintenance</a>
+    <a href="login.html"><i class="fas fa-user"></i> Login</a>
+  </div>
+  
+  <footer>
+    <div class="logo" style="margin-top: 50px; margin-right: 1000px; font-size: 40px;">Elite<span>Motion</span></div>
+    <div class="footlinks">
+    <!-- <ul class="acc" style="margin-left: 200px;">
+      <h4>Account</h4>
+      <li><a href="login.html">Logout</a></li>
+  
+     
+      <li><a href="user-dashboard.html">User Dashboard</a></li>
+    
+      
+    </ul> -->
+
+    <ul class="deals" >
+      <h4 >Business services</h4>
+      <!-- <li><a href="cars.html">Browse Cars</a></li> -->
+       <li><a href="loan-calculator.html">loan calculator</a></li>
+      <!-- <li><a href="brochures.html">Brochures</a></li> -->
+      <li><a href="dealerships.html"> Dealerships</a></li>
+      <!-- <li><a href="blog.html">Auto News</a></li> -->
+      
+      
+      <!-- <li><a href="compare.html">Compare</a></li> -->
+      <li><a href="car-insurance.html">Car Insurance</a></li>
+      <li><a href="car-maintenance.html">Car Maintenance</a></li>
+    </ul>
+    <ul class="customer">
+      <h4>Customer services</h4>
+      <!-- <li><a href="cars.html">Browse Cars</a></li> -->
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="login.html">Log out</a></li>
+      <li><a href="user-dashboard.html">User dashboard</a></li>
+      <li><a href="test-drive.html">Test drive</a></li>
+    </ul>
+    <ul>
+      <h4>Cars resources</h4>
+      <li><a href="compare.html">Compare</a></li>
+      <li><a href="cars.html">Discover cars</a></li>
+      <li><a href="upcoming-cars.html">Upcoming cars</a></li>
+      <li><a href="brochures.html">Brochures</a></li>
+      
+    </ul>
+    <ul>
+      <h4>Media</h4>
+        <li><a href="blog.html">Blogs</a></li>
+        <li><a href="review-rating.html">Reviews&Ratings</a></li>
+        
+      
+    </ul>
+    </div>
+    <div class="media">
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-x-twitter"></i>
+      <i class="fa-brands fa-linkedin"></i>
+      <i class="fa-brands fa-youtube"></i>
+      
+    </div>
+    
+    
+   
+    
+  </footer>
+  <script>
+    const track = document.getElementById("image-track");
+
+      const handleOnDown = e => track.dataset.mouseDownAt = e.clientX;
+
+      const handleOnUp = () => {
+        track.dataset.mouseDownAt = "0";
+        track.dataset.prevPercentage = track.dataset.percentage;
+      }
+
+      const handleOnMove = e => {
+        if (track.dataset.mouseDownAt === "0") return;
+
+        const mouseDelta = parseFloat(track.dataset.mouseDownAt) - e.clientX,
+          maxDelta = window.innerWidth / 2;
+
+        const percentage = (mouseDelta / maxDelta) * -100,
+          nextPercentageUnconstrained = parseFloat(track.dataset.prevPercentage) + percentage,
+          nextPercentage = Math.max(Math.min(nextPercentageUnconstrained, 0), -100);
+
+        track.dataset.percentage = nextPercentage;
+
+        track.animate({
+          transform: `translate(${nextPercentage}%, 0%)`
+        }, { duration: 1200, fill: "forwards" });
+
+        for (const image of track.getElementsByClassName("image")) {
+          image.animate({
+            objectPosition: `${100 + nextPercentage}% center`
+          }, { duration: 1200, fill: "forwards" });
+        }
+      }
+
+     
+
+      window.onmousedown = e => handleOnDown(e);
+
+      window.ontouchstart = e => handleOnDown(e.touches[0]);
+
+      window.onmouseup = e => handleOnUp(e);
+
+      window.ontouchend = e => handleOnUp(e.touches[0]);
+
+      window.onmousemove = e => handleOnMove(e);
+
+      window.ontouchmove = e => handleOnMove(e.touches[0]);
+    //  close sidebar when clicking outside
+    document.addEventListener('click', function (e) {
+      const sidebar = document.querySelector('.sidebar');
+      if (sidebar.classList.contains('open') && !sidebar.contains(e.target) && !e.target.classList.contains('menu-btn') && !e.target.closest('.menu-btn')) {
+        sidebar.classList.remove('open');
+      }
+    });
+    
+  </script>
+</body>
+
+</html>

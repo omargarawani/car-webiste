@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto News | EliteMotion</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      color: #FFD700;
+      font-family: 'Montserrat', Arial, sans-serif;
+    }
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #181818;
+      border: none;
+      color: #FFD700;
+      font-size: 2em;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      z-index: 1101;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: background 0.2s;
+    }
+    .menu-btn:hover {
+      background: #222;
+    }
+    .sidebar {
+            overflow: auto;
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 220px;
+            height: 90%;
+            background: #181818;
+            color: #fff;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+            padding-top: 50px;
+            padding-bottom: 50px;
+            transition: left 0.3s;
+            z-index: 1000;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 16px 24px;
+            font-size: 1.1em;
+            border-bottom: 1px solid #222;
+            transition: background 0.2s, color 0.2s;
+        }
+        .sidebar a:hover {
+            background: #222;
+            color: #FFD700;
+        }
+        .sidebar .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            font-size: 1.5em;
+            color: #FFD700;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        body::-webkit-scrollbar{
+            width: 5px;
+            height: 2px;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb{
+            background-color: #FFD700;
+            
+        }
+        ::-webkit-scrollbar-thumb:hover{
+            background-color: #d4af37;
+            border-radius: 25px;
+        }
+        .sidebar::-webkit-scrollbar{
+            width: 4px;
+            min-height: 20px;
+            border-radius: 25px;
+            padding-bottom: 20px;
+            margin: 0;
+               
+        }
+        .sidebar::-webkit-scrollbar-thumb{
+            background-color: #FFD700;
+            height: 20px;
+              min-height: 20px;
+            border-radius: 25px;
+            padding: 20px;
+            margin: 20px;
+            height: 10px !important;  
+    min-height: 10px !important;
+        }
+        .sidebar::-webkit-scrollbar-thumb:hover{
+            background-color: #d4af37;
+         
+        }
+        ::-webkit-scrollbar-track {
+            width:  5px;
+    /* margin-bottom: 250px;
+    margin-top: 250px;
+    padding-top: 250px; */
+    
+}
+.overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+        }
+        .overlay.show {
+            display: block;
+        }
+    .blog-header {
+      background: #181818;
+      padding: 40px 0 20px 0;
+      text-align: center;
+      border-bottom: 2px solid #FFD700;
+    }
+    .blog-header h1 {
+      color: #FFD700;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .blog-header p {
+      color: #FFD700;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+    .blog-container {
+      max-width: 1200px;
+      margin: 40px auto 0 auto;
+      padding: 0 16px;
+    }
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+    .article-card {
+      background: #181818;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(255,215,0,0.05);
+      overflow: hidden;
+      color: #FFD700;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+    .article-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 4px 16px rgba(255,215,0,0.10);
+    }
+    .article-image {
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: #FFD700;
+      color: #181818;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.9em;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .article-content {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .article-meta {
+      font-size: 0.95em;
+      margin-bottom: 10px;
+      color: #FFD700;
+      opacity: 0.85;
+    }
+    .article-meta span {
+      margin-right: 18px;
+    }
+    .article-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin: 0 0 10px 0;
+      color: #FFD700;
+    }
+    .article-card p {
+      color: #FFD700;
+      font-size: 1em;
+      margin-bottom: 14px;
+    }
+    .read-more {
+      color: #FFD700;
+      text-decoration: underline;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .read-more:hover {
+      color: #fff3cd;
+    }
+    .newsletter {
+      background: #181818;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(255,215,0,0.05);
+      padding: 32px 24px 24px 24px;
+      max-width: 500px;
+      margin: 60px auto 40px auto;
+      color: #FFD700;
+      text-align: center;
+    }
+    .newsletter h3 {
+      color: #FFD700;
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+    }
+    .newsletter p {
+      color: #FFD700;
+      margin-bottom: 1rem;
+    }
+    .subscribe-form {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    .subscribe-form input[type="email"] {
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #FFD700;
+      background: #222;
+      color: #FFD700;
+      font-size: 1em;
+      width: 60%;
+    }
+    .subscribe-form button {
+      background: #FFD700;
+      color: #181818;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .subscribe-form button:hover {
+      background: #fff3cd;
+      color: #000;
+    }
+    @media (max-width: 700px) {
+      .blog-header {
+        padding: 24px 0 12px 0;
+      }
+      .blog-header h1 {
+        font-size: 2rem;
+      }
+      .blog-container {
+        margin-top: 20px;
+      }
+      .newsletter {
+        padding: 18px 8px 16px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+  <div class="sidebar" id="sidebar">
+    <button class="close-btn" id="closeSidebar"><i class="fas fa-times"></i></button>
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="cars.html"><i class="fas fa-car"></i> Browse Cars</a>
+    <a href="compare.html"><i class="fas fa-exchange-alt"></i> Compare</a>
+    <a href="loan-calculator.html"><i class="fas fa-calculator"></i> Loan Calculator</a>
+    <a href="brochures.html" class="active"><i class="fas fa-file-pdf"></i> Brochures</a>
+    <a href="dealerships.html"><i class="fas fa-building"></i> Dealerships</a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="blog.html"><i class="fas fa-newspaper"></i> Auto News</a>
+    <a href="review-rating.html"><i class="fas fa-star"></i> Reviews & Ratings</a>
+    <a href="user-dashboard.html"><i class="fas fa-tachometer-alt"></i> User Dashboard</a>
+    <a href="dealer-dashboard.html"><i class="fas fa-store"></i> Dealer Dashboard</a>
+    <a href="admin-panel.html"><i class="fas fa-cogs"></i> Admin Panel</a>
+    <a href="test-drive.html"><i class="fas fa-car-side"></i> Test Drive</a>
+    <a href="car-insurance.html"><i class="fas fa-shield-alt"></i> Car Insurance</a>
+    <a href="car-maintenance.html"><i class="fas fa-tools"></i> Car Maintenance</a>
+    <a href="login.html"><i class="fas fa-user"></i> Login</a>
+  </div>
+  <div class="overlay" id="sidebarOverlay"></div>
+  <section class="blog-header">
+    <div class="header-content">
+      <h1>Auto News</h1>
+      <p>Latest innovations from global automakers</p>
+    </div>
+  </section>
+  <main class="blog-container">
+    <div class="article-grid">
+      <!-- Article 1 - BYD -->
+      <article class="article-card featured">
+        <div class="article-image" style="background-image: url('images/blog/byd-seal.jpg');">
+          <span class="badge electric">Chinese EV</span>
+        </div>
+        <div class="article-content">
+          <div class="article-meta">
+            <span><i class="far fa-calendar"></i> July 10, 2024</span>
+            <span><i class="far fa-comment"></i> 28 Comments</span>
+          </div>
+          <h2>BYD Seal U: 700km Range EV Challenges Tesla Model 3</h2>
+          <p>BYD's new electric sedan features blade battery technology with LFP chemistry, achieving 0-100km/h in 3.8s while costing 30% less than comparable European EVs. First drive impressions from Shanghai.</p>
+          <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <!-- Article 2 - Porsche -->
+      <article class="article-card">
+        <div class="article-image" style="background-image: url('images/blog/porsche-taycan.jpg');">
+          <span class="badge performance">Performance</span>
+        </div>
+        <div class="article-content">
+          <div class="article-meta">
+            <span><i class="far fa-calendar"></i> June 25, 2024</span>
+            <span><i class="far fa-comment"></i> 34 Comments</span>
+          </div>
+          <h2>2025 Porsche Taycan Turbo GT: 1,092 HP Track Monster</h2>
+          <p>Porsche's upgraded Taycan sets new Nürburgring lap record for production EVs (7:07.55) with rear-axle steering, carbon ceramic brakes, and push-to-pass boost function adding 160hp temporarily.</p>
+          <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <!-- Article 3 - NIO -->
+      <article class="article-card">
+        <div class="article-image" style="background-image: url('images/blog/nio-et9.jpg');">
+          <span class="badge luxury">Flagship</span>
+        </div>
+        <div class="article-content">
+          <div class="article-meta">
+            <span><i class="far fa-calendar"></i> May 18, 2024</span>
+            <span><i class="far fa-comment"></i> 19 Comments</span>
+          </div>
+          <h2>NIO ET9: China's $120K Luxury EV with Battery Swap</h2>
+          <p>NIO's new flagship features 900V architecture enabling 255kW charging, 4-wheel steering, and an executive rear cabin with 360° adjustable seats. Battery swaps in 3 minutes at 2,300+ Power Swap stations.</p>
+          <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <!-- Article 4 - Aston Martin -->
+      <article class="article-card">
+        <div class="article-image" style="background-image: url('images/blog/aston-valhalla.jpg');">
+          <span class="badge hybrid">Hypercar</span>
+        </div>
+        <div class="article-content">
+          <div class="article-meta">
+            <span><i class="far fa-calendar"></i> April 5, 2024</span>
+            <span><i class="far fa-comment"></i> 42 Comments</span>
+          </div>
+          <h2>Aston Martin Valhalla: 998HP V8 Hybrid Goes into Production</h2>
+          <p>Limited to 999 units, this carbon-fiber hypercar combines a 4.0L twin-turbo V8 with three electric motors, delivering 0-100km/h in 2.5s and top speed of 350km/h. First customer deliveries begin Q3 2024.</p>
+          <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <!-- Article 5 - Xpeng -->
+      <article class="article-card">
+        <div class="article-image" style="background-image: url('images/blog/xpeng-x9.jpg');">
+          <span class="badge tech">Innovation</span>
+        </div>
+        <div class="article-content">
+          <div class="article-meta">
+            <span><i class="far fa-calendar"></i> March 12, 2024</span>
+            <span><i class="far fa-comment"></i> 23 Comments</span>
+          </div>
+          <h2>XPeng X9: Smart Minivan with Rear-Wheel Steering</h2>
+          <p>China's first mass-produced EV minivan features 7-seat flexibility, 640km CLTC range, and 5.4m turning radius despite its size. Includes XNGP autonomous driving with lidar and 508TOPS computing power.</p>
+          <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <!-- Article 6 - Lotus -->
+      <article class="article-card">
+        <div class="article-image" style="background-image: url('images/blog/lotus-emeya.jpg');">
+          <span class="badge electric">GT</span>
+        </div>
+        <div class="article-content">
+          <div class="article-meta">
+            <span><i class="far fa-calendar"></i> February 28, 2024</span>
+            <span><i class="far fa-comment"></i> 31 Comments</span>
+          </div>
+          <h2>Lotus Emeya: 905HP Electric Grand Tourer</h2>
+          <p>Lotus' four-door EV accelerates to 100km/h in 2.78s with 800V architecture enabling 350kW charging. Features active aerodynamics, electrochromic glass roof, and KEF 3D audio system.</p>
+          <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+    </div>
+    <div class="newsletter">
+      <h3>Get Auto News Directly</h3>
+      <p>Subscribe for exclusive updates on electric and luxury vehicles</p>
+      <form class="subscribe-form">
+        <input type="email" placeholder="Your email address">
+        <button type="submit">Subscribe <i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </main>
+  <script>
+    // Sidebar open/close logic
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const closeSidebar = document.getElementById('closeSidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    menuBtn.onclick = function() {
+      sidebar.classList.add('open');
+      overlay.classList.add('show');
+    };
+    closeSidebar.onclick = function() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    };
+    overlay.onclick = function() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    };
+  </script>
+  <script src="scripts/theme.js"></script>
+</body>
+</html>
